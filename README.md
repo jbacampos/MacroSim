@@ -17,6 +17,7 @@ explicabilidade e complexidade progressiva da interface.
 - [Arquitetura](docs/ARCHITECTURE.md)
 - [Registro de decisões](docs/DECISIONS.md)
 - [Roadmap](docs/ROADMAP.md)
+- [Instalação e configuração do ambiente](docs/DEVELOPMENT_SETUP.md)
 
 ## Tecnologias
 
