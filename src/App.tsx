@@ -68,8 +68,19 @@ const blocks: EconomicBlock[] = [
   },
 ]
 
+const SELIC_MIN = 0
+const SELIC_MAX = 30
+const SELIC_STEP = 0.25
+const SELIC_INITIAL_RATE = 13
+
+const SCENARIO_HORIZON_YEARS = 10
+const SCENARIO_HORIZON_QUARTERS = 40
+
+const formatRate = (value: number) => `${value.toFixed(2).replace('.', ',')}%`
+
 function App() {
   const [selectedBlockId, setSelectedBlockId] = useState<string | null>(null)
+  const [selicRate, setSelicRate] = useState(SELIC_INITIAL_RATE)
   const selectedBlock = blocks.find((block) => block.id === selectedBlockId) ?? null
 
   return (
@@ -193,10 +204,69 @@ function App() {
             as consequências calculadas pelo modelo.
           </p>
         </div>
-        <div className="scenario-placeholder">
-          <span className="scenario-icon">⌁</span>
-          <strong>Simulações ainda não disponíveis</strong>
-          <span>O motor econômico será desenvolvido nas próximas etapas.</span>
+        <div className="scenario-panel">
+          <span className="panel-label">CONFIGURAÇÃO DO CENÁRIO</span>
+
+          <div className="scenario-field">
+            <div className="scenario-field-heading">
+              <label className="field-label" htmlFor="selic-rate">Taxa Selic</label>
+              <span className="scenario-tag">DECISÃO DO USUÁRIO</span>
+            </div>
+
+            <output className="scenario-value" htmlFor="selic-rate">
+              {formatRate(selicRate)}
+              <span className="scenario-value-unit"> ao ano</span>
+            </output>
+
+            <input
+              id="selic-rate"
+              className="scenario-range"
+              type="range"
+              min={SELIC_MIN}
+              max={SELIC_MAX}
+              step={SELIC_STEP}
+              value={selicRate}
+              aria-valuetext={formatRate(selicRate)}
+              aria-describedby="selic-help"
+              onChange={(event) => setSelicRate(Number(event.target.value))}
+            />
+
+            <div className="range-bounds">
+              <span>{formatRate(SELIC_MIN)}</span>
+              <span>{formatRate(SELIC_MAX)}</span>
+            </div>
+
+            <p className="field-help" id="selic-help">
+              Ajuste em passos de 0,25 ponto percentual. Valor inicial de{' '}
+              {formatRate(SELIC_INITIAL_RATE)} ao ano.
+            </p>
+          </div>
+
+          <div className="scenario-meta">
+            <div className="scenario-meta-item">
+              <span className="panel-label">HORIZONTE</span>
+              <strong>{SCENARIO_HORIZON_YEARS} anos</strong>
+              <span className="scenario-meta-detail">
+                {SCENARIO_HORIZON_QUARTERS} trimestres · fixo nesta etapa
+              </span>
+            </div>
+            <div className="scenario-meta-item">
+              <span className="panel-label">NATUREZA</span>
+              <strong>Política monetária</strong>
+              <span className="scenario-meta-detail">
+                Decisão imposta pelo usuário, sem regra automática do Banco Central.
+              </span>
+            </div>
+          </div>
+
+          <div className="scenario-status">
+            <span className="scenario-icon" aria-hidden="true">⌁</span>
+            <span>
+              <strong>Simulações ainda não disponíveis.</strong> Estes valores
+              descrevem apenas a configuração do cenário; o motor econômico será
+              desenvolvido nas próximas etapas.
+            </span>
+          </div>
         </div>
       </section>
 
