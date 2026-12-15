@@ -1,4 +1,13 @@
-﻿import './App.css'
+﻿import { useState } from 'react'
+import './App.css'
+
+type EconomicBlock = {
+  id: string
+  number: string
+  name: string
+  description: string
+  scope: string
+}
 
 const indicators = [
   { label: 'PIB real', value: '2,1%', detail: 'Variação anual', status: 'Indicador demonstrativo' },
@@ -7,17 +16,62 @@ const indicators = [
   { label: 'Desemprego', value: '6,8%', detail: 'Taxa da força de trabalho', status: 'Indicador demonstrativo' },
 ]
 
-const blocks = [
-  { number: '01', name: 'Produção e demanda', description: 'PIB, consumo, investimento e produtividade' },
-  { number: '02', name: 'Trabalho e renda', description: 'Emprego, salários e distribuição de renda' },
-  { number: '03', name: 'Preços e inflação', description: 'Inflação, custos e expectativas' },
-  { number: '04', name: 'Moeda e política monetária', description: 'Selic, crédito, liquidez e condições financeiras' },
-  { number: '05', name: 'Sistema financeiro', description: 'Bancos, spreads e endividamento' },
-  { number: '06', name: 'Setor público', description: 'Receitas, despesas, dívida e resultado fiscal' },
-  { number: '07', name: 'Setor externo', description: 'Câmbio, comércio e fluxo de capitais' },
+const blocks: EconomicBlock[] = [
+  {
+    id: 'producao-e-demanda',
+    number: '01',
+    name: 'Produção e demanda',
+    description: 'PIB, consumo, investimento e produtividade',
+    scope: 'Abrange o PIB, o consumo, o investimento e a produtividade.',
+  },
+  {
+    id: 'trabalho-e-renda',
+    number: '02',
+    name: 'Trabalho e renda',
+    description: 'Emprego, salários e distribuição de renda',
+    scope: 'Abrange o emprego, os salários e a distribuição de renda.',
+  },
+  {
+    id: 'precos-e-inflacao',
+    number: '03',
+    name: 'Preços e inflação',
+    description: 'Inflação, custos e expectativas',
+    scope: 'Abrange a inflação, os custos e as expectativas.',
+  },
+  {
+    id: 'moeda-e-politica-monetaria',
+    number: '04',
+    name: 'Moeda e política monetária',
+    description: 'Selic, crédito, liquidez e condições financeiras',
+    scope: 'Abrange a Selic, o crédito, a liquidez e as condições financeiras.',
+  },
+  {
+    id: 'sistema-financeiro',
+    number: '05',
+    name: 'Sistema financeiro',
+    description: 'Bancos, spreads e endividamento',
+    scope: 'Abrange os bancos, os spreads e o endividamento.',
+  },
+  {
+    id: 'setor-publico',
+    number: '06',
+    name: 'Setor público',
+    description: 'Receitas, despesas, dívida e resultado fiscal',
+    scope: 'Abrange as receitas, as despesas, a dívida e o resultado fiscal.',
+  },
+  {
+    id: 'setor-externo',
+    number: '07',
+    name: 'Setor externo',
+    description: 'Câmbio, comércio e fluxo de capitais',
+    scope: 'Abrange o câmbio, o comércio e o fluxo de capitais.',
+  },
 ]
 
 function App() {
+  const [selectedBlockId, setSelectedBlockId] = useState<string | null>(null)
+  const selectedBlock = blocks.find((block) => block.id === selectedBlockId) ?? null
+
   return (
     <main className="app-shell">
       <header className="topbar">
@@ -77,21 +131,56 @@ function App() {
             <p className="section-description">
               A economia organizada em módulos interligados.
             </p>
+            <p className="section-hint">
+              Selecione um bloco para visualizar seus detalhes.
+            </p>
           </div>
           <span className="muted-count">07 BLOCOS</span>
         </div>
 
         <div className="block-list">
-          {blocks.map((block) => (
-            <article className="block-item" key={block.number}>
-              <span className="block-number">{block.number}</span>
-              <div className="block-info">
-                <h3>{block.name}</h3>
-                <p>{block.description}</p>
+          {blocks.map((block) => {
+            const isSelected = block.id === selectedBlockId
+
+            return (
+              <button
+                type="button"
+                key={block.id}
+                className={isSelected ? 'block-item is-selected' : 'block-item'}
+                aria-pressed={isSelected}
+                onClick={() => setSelectedBlockId(block.id)}
+              >
+                <span className="block-number">{block.number}</span>
+                <span className="block-info">
+                  <span className="block-name">{block.name}</span>
+                  <span className="block-description">{block.description}</span>
+                </span>
+                <span className="block-arrow" aria-hidden="true">↗</span>
+              </button>
+            )
+          })}
+        </div>
+
+        <div className="block-detail-region" aria-live="polite">
+          {selectedBlock && (
+            <section
+              className="block-detail"
+              aria-label={`Detalhes do bloco ${selectedBlock.name}`}
+            >
+              <div className="block-detail-main">
+                <p className="eyebrow">BLOCO {selectedBlock.number}</p>
+                <h3>{selectedBlock.name}</h3>
+                <p className="block-detail-copy">{selectedBlock.scope}</p>
               </div>
-              <span className="block-arrow" aria-hidden="true">↗</span>
-            </article>
-          ))}
+              <div className="block-detail-note">
+                <span className="detail-status">CONTEÚDO EM DESENVOLVIMENTO</span>
+                <p>
+                  Variáveis, relações e mecanismos deste bloco serão
+                  detalhados nas próximas etapas.
+                </p>
+              </div>
+            </section>
+          )}
         </div>
       </section>
 

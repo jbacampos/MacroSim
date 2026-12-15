@@ -234,7 +234,33 @@ h2 {
   padding: 13px 17px;
   border: 1px solid var(--border);
   border-radius: 6px;
-  transition: border-color 160ms ease, background 160ms ease;
+  width: 100%;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.block-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.block-item:hover .block-arrow {
+  color: var(--text);
+  transform: translate(1px, -1px);
+}
+
+.block-item.is-selected,
+.block-item.is-selected:hover {
+  border-color: var(--accent);
+  background: rgba(102, 166, 160, 0.08);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.block-item.is-selected .block-arrow {
+  color: var(--accent);
 }
 
 .block-item:hover {
@@ -253,16 +279,84 @@ h2 {
   flex: 1;
 }
 
-.block-info h3 {
+.block-name {
+  display: block;
   font-size: 13px;
   font-weight: 600;
   margin: 0 0 5px;
 }
 
-.block-info p {
+.block-description {
+  display: block;
   color: var(--muted);
   font-size: 11px;
   margin: 0;
+}
+
+.section-hint {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 10px 0 0;
+}
+
+.block-detail {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: 14px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+}
+
+.block-detail-main {
+  max-width: 560px;
+}
+
+.block-detail-main .eyebrow {
+  margin-bottom: 9px;
+}
+
+.block-detail-main h3 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  margin: 0;
+}
+
+.block-detail-copy {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 9px 0 0;
+}
+
+.block-detail-note {
+  min-width: 240px;
+  max-width: 280px;
+  padding-left: 22px;
+  border-left: 1px solid var(--border);
+}
+
+.detail-status {
+  display: inline-block;
+  color: var(--accent);
+  background: rgba(102, 166, 160, 0.10);
+  border: 1px solid rgba(102, 166, 160, 0.25);
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.block-detail-note p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 10px 0 0;
 }
 
 .block-arrow {
@@ -351,6 +445,19 @@ h2 {
 
   .block-list {
     grid-template-columns: 1fr;
+  }
+
+  .block-detail {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .block-detail-note {
+    min-width: 0;
+    max-width: none;
+    padding: 16px 0 0;
+    border-left: none;
+    border-top: 1px solid var(--border);
   }
 
   .scenario-section {
